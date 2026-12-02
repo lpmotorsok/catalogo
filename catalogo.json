@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-24T19:47:13-03:00",
+ "actualizado": "2026-12-02T16:58:00-03:00",
  "whatsapp": "5491154854749",
  "mostrarPrecio": true,
  "autos": [
@@ -491,6 +491,80 @@
     {
      "k": "Kilómetros",
      "v": "13.000"
+    }
+   ],
+   "categoria": "auto"
+  },
+  {
+   "id": "corolla-cross-hev-2025",
+   "titulo": "Toyota Corolla Cross",
+   "version": "SEG HEV 1.8 Híbrido",
+   "anio": 2025,
+   "km": 20000,
+   "precio": 54000000,
+   "moneda": "ARS",
+   "estado": "disponible",
+   "tipo": "suv",
+   "mensaje": "el Toyota Corolla Cross SEG híbrido 2025",
+   "fotos": [
+    "fotos/e6425160c6a004c24ffd6a8be6e94c11.jpg",
+    "fotos/4b1e3497a50cebc7a74d6b533bf35d35.jpg",
+    "fotos/a286e09a2b49194a3005c4294c8eef53.jpg",
+    "fotos/f72b25c01f674f93bd98014cb7afc825.jpg",
+    "fotos/bcfe564b1d2e8998cdb1e973717c0e1f.jpg",
+    "fotos/905c4a921e5259aa0cc55229a2449c8b.jpg",
+    "fotos/01268d7f91c9e0ee23243df7e79facf0.jpg",
+    "fotos/4798388aab222aca183e12c96eeb8e1c.jpg",
+    "fotos/25b22eef4115a9073a1ac1ccced63e2a.jpg",
+    "fotos/72978f0fdc82e3c6cebd5f6206414aba.jpg",
+    "fotos/7a74d88c9b119ad0c8c0f2f914820676.jpg",
+    "fotos/6b87436c253c20481c65018cdc547d59.jpg",
+    "fotos/04ec4c451da18d9725e68b6dc9e56c5b.jpg",
+    "fotos/545eb5f06fb9c18bd60342bc1196b9b0.jpg"
+   ],
+   "ficha": [
+    "Híbrido 1.8 nafta + eléctrico",
+    "Caja automática e-CVT",
+    "Único dueño",
+    "Garantía oficial Toyota"
+   ],
+   "descripcion": "SUV híbrido en su versión tope de gama SEG, con 20.000 km, único dueño, servicios hechos y garantía oficial de Toyota.",
+   "detalle": [
+    {
+     "k": "Motor",
+     "v": "1.8 híbrido (nafta + eléctrico)"
+    },
+    {
+     "k": "Caja",
+     "v": "Automática e-CVT"
+    },
+    {
+     "k": "Tracción",
+     "v": "Delantera"
+    },
+    {
+     "k": "Carrocería",
+     "v": "SUV 5 puertas"
+    },
+    {
+     "k": "Combustible",
+     "v": "Híbrido"
+    },
+    {
+     "k": "Kilómetros",
+     "v": "20.000"
+    },
+    {
+     "k": "Dueños",
+     "v": "Único dueño"
+    },
+    {
+     "k": "Garantía",
+     "v": "Oficial Toyota"
+    },
+    {
+     "k": "Servicios",
+     "v": "Al día"
     }
    ],
    "categoria": "auto"
