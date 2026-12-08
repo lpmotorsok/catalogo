@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:58:00-03:00",
+ "actualizado": "2026-12-07T22:27:14-03:00",
  "whatsapp": "5491154854749",
  "mostrarPrecio": true,
  "autos": [
@@ -9,7 +9,7 @@
    "version": "Overland 3.6 V6 286hp AT",
    "anio": 2013,
    "km": 170000,
-   "precio": 20000,
+   "precio": 19500,
    "moneda": "USD",
    "estado": "disponible",
    "tipo": "suv",
@@ -568,6 +568,76 @@
     }
    ],
    "categoria": "auto"
+  },
+  {
+   "id": "ducati-multistrada-1200s-2017",
+   "titulo": "Ducati Multistrada 1200 S",
+   "version": "1200 S (1200 cc)",
+   "anio": 2017,
+   "km": 36000,
+   "precio": 17000,
+   "moneda": "USD",
+   "estado": "disponible",
+   "categoria": "moto",
+   "tipo": "moto",
+   "cilindrada": 1200,
+   "mensaje": "la moto Ducati Multistrada 1200 S 2017",
+   "fotos": [
+    "fotos/54d031f8e2933e37e1a8b4dfcafa631b.jpg",
+    "fotos/9911a7ed679c8926ac9b739df15c7250.jpg",
+    "fotos/b159f34dd8775e3b02ede6ee791238ff.jpg",
+    "fotos/17f6c46c491a0ca501fd0fe42a795544.jpg",
+    "fotos/8e228d4020b9339b9b092edd63d0bdc8.jpg",
+    "fotos/c5d2f93fc014aae80effbc9a8769f277.jpg",
+    "fotos/6565b6e4dc2a88dec7c342eb2896127f.jpg",
+    "fotos/dbb756c60f7df4a6bd437bc4c2ef18b7.jpg",
+    "fotos/7b1b4a344efa8215cf8a66cdd96d5cb6.jpg",
+    "fotos/b11016836801ee1810402fbc36fd1344.jpg"
+   ],
+   "ficha": [
+    "Motor bicilíndrico Testastretta DVT, 1198 cc",
+    "160 CV · 136 Nm de torque",
+    "Caja de 6 velocidades"
+   ],
+   "descripcion": "Moto trail de 1200 cc en versión S, con 36.000 km y lista para viajar. Tiene baúl original, faros auxiliares, bolso de tanque original con USB y puños calefaccionados.",
+   "detalle": [
+    {
+     "k": "Motor",
+     "v": "Bicilíndrico Testastretta DVT, 1198 cc"
+    },
+    {
+     "k": "Potencia",
+     "v": "160 CV"
+    },
+    {
+     "k": "Torque",
+     "v": "136 Nm"
+    },
+    {
+     "k": "Caja",
+     "v": "Manual de 6 velocidades"
+    },
+    {
+     "k": "Tipo",
+     "v": "Trail / touring"
+    },
+    {
+     "k": "Combustible",
+     "v": "Nafta"
+    },
+    {
+     "k": "Color",
+     "v": "Blanco"
+    },
+    {
+     "k": "Extras",
+     "v": "Baúl original, faros auxiliares, bolso de tanque con USB, puños calefaccionados"
+    },
+    {
+     "k": "Kilómetros",
+     "v": "36.000"
+    }
+   ]
   }
  ]
 }
