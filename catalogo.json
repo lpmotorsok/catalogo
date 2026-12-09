@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T22:39-03:00",
+  "actualizado": "2026-12-09T11:55-03:00",
   "whatsapp": "5491154854749",
   "mostrarPrecio": true,
   "autos": [
@@ -582,6 +582,80 @@
           "v": "36.000"
         }
       ]
+    },
+    {
+      "id": "mercedes-cla200-2026",
+      "titulo": "Mercedes-Benz CLA 200",
+      "version": "1.3 Turbo 163 CV AT",
+      "anio": 2026,
+      "km": 19000,
+      "precio": 45000,
+      "moneda": "USD",
+      "estado": "disponible",
+      "tipo": "sedan",
+      "mensaje": "el Mercedes-Benz CLA 200 2026",
+      "fotos": [
+        "fotos/4dd2f3442940876d81f6931b8d56b562.jpg",
+        "fotos/ed833936079688dcc4d54ecb618bccf7.jpg",
+        "fotos/40dec91539b271b497f3c9f7a98871b5.jpg",
+        "fotos/efd0b897ca3a1bbc69c576d2bcfb2182.jpg",
+        "fotos/16f33e21cf916c3ff5a18cef51da7b0f.jpg",
+        "fotos/e3f3fcd8c7a574061ed3777c2bd14f0b.jpg",
+        "fotos/4f2790472d8708cb571d208d85426b6b.jpg",
+        "fotos/55b9a7c899562e55756973f0efb2b1a1.jpg",
+        "fotos/4c33d2a4b209132a22aa3ea7e3f742d0.jpg"
+      ],
+      "ficha": [
+        "Motor 1.3 turbo nafta",
+        "163 CV",
+        "Caja automática 7G-DCT",
+        "Único dueño",
+        "Garantía oficial"
+      ],
+      "descripcion": "Sedán coupé premium con 19.000 km, único dueño y garantía oficial. Techo panorámico, pantallas digitales MBUX y luz ambiente.",
+      "detalle": [
+        {
+          "k": "Motor",
+          "v": "1.3 turbo nafta"
+        },
+        {
+          "k": "Potencia",
+          "v": "163 CV"
+        },
+        {
+          "k": "Caja",
+          "v": "Automática 7G-DCT (doble embrague)"
+        },
+        {
+          "k": "Tracción",
+          "v": "Delantera"
+        },
+        {
+          "k": "Carrocería",
+          "v": "Sedán 4 puertas"
+        },
+        {
+          "k": "Combustible",
+          "v": "Nafta"
+        },
+        {
+          "k": "Kilómetros",
+          "v": "19.000"
+        },
+        {
+          "k": "Dueños",
+          "v": "Único dueño"
+        },
+        {
+          "k": "Garantía",
+          "v": "Oficial Mercedes-Benz"
+        },
+        {
+          "k": "Equipamiento",
+          "v": "Techo panorámico · MBUX · Luz ambiente"
+        }
+      ],
+      "categoria": "auto"
     }
   ]
 }
