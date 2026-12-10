@@ -151,6 +151,16 @@ html{background:#efe8dc}body{background:radial-gradient(120% 70% at 50% -8%,#faf
 .wa{background:linear-gradient(180deg,#7d1c1c,#5a1010);color:#fbf8f3}.wa:hover{background:linear-gradient(180deg,#8a2323,#4d0c0c)}
 .bar button{color:#2a2220}.bar button[aria-pressed="true"]{background:#6e1717;color:#fbf8f3}
 .back{color:#2a2220}
+/* compartir vehículo */
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.dtop .back{margin:0}
+.share{display:inline-flex;align-items:center;gap:8px;background:#6e1717;border:1px solid #6e1717;color:#fbf8f3;font-family:var(--f);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.share:hover{background:#5a1010}
+.share svg{width:15px;height:15px;flex:none}
+@media (max-width:480px){.dtop .back,.share{letter-spacing:.06em;padding:8px 12px}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:#2a2220;color:#fbf8f3;font-size:14px;letter-spacing:.04em;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+.toast.on{opacity:1;visibility:visible;pointer-events:auto}
+.toast input{display:block;width:min(300px,70vw);margin-top:8px;font:inherit;padding:7px 9px;border:0;border-radius:8px}
 .meta span{background:#f3ece2}
 .count,.arrow{background:rgba(110,23,23,.9);color:#fbf8f3}
 .dgal .slides{background:#e8e0d3}
@@ -176,6 +186,7 @@ html{background:#efe8dc}body{background:radial-gradient(120% 70% at 50% -8%,#faf
   </section>
   <section id="one" hidden></section>
   <div class="lb" id="lb" hidden role="dialog" aria-label="Fotos"><img class="lbbg" id="lbbg" alt="" aria-hidden="true"><div class="top"><span class="cnt" id="lbc"></span><button class="x" id="lbx" aria-label="Cerrar">×</button></div><div class="strip" id="lbs"></div><button class="arrow prev" id="lbp" aria-label="Foto anterior">‹</button><button class="arrow next" id="lbn" aria-label="Foto siguiente">›</button><div class="lbth" id="lbt"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer>
     <div class="flogo">LP.MOTORS</div>
     <div class="frule"></div>
@@ -201,6 +212,8 @@ const refName = () => REF.split("-").filter(Boolean).map((w) => w[0].toUpperCase
 const readRef = (h) => { if (!h) return h; const i = h.indexOf("auto-"); if (i === 0) return h; REF = (i > 0 ? h.slice(0, i - 1) : h).toLowerCase(); return i > 0 ? h.slice(i) : ""; };
 const refTxt = () => REF ? `${refName()} me pasó tu contacto. ` : "";
 { const p = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, "").toLowerCase(); if (p && p !== "index.html" && !p.includes("/")) REF = p.replace(/[^a-z0-9-]/g, ""); }
+/* links compartidos: /v/<vehículo> o /v/<vehículo>/<referido> (la foto de la vista previa la pone functions/v) */
+{ const m = location.pathname.match(/^\/v\/([a-zA-Z0-9-]+)(?:\/([a-zA-Z0-9-]+))?\/?$/); if (m){ REF = (m[2] || "").toLowerCase(); history.replaceState(null, "", "/" + REF + "#auto-" + m[1]); } }
 readRef(location.hash.slice(1));
 const catOf = (c) => c.categoria || (c.tipo === "moto" ? "moto" : ["lancha","nautica","nautico","moto de agua"].includes(c.tipo) ? "nautica" : "auto");
 const uso = (c) => c.horas != null && c.km == null ? nf(c.horas) + " hs" : c.km != null ? nf(c.km) + " km" : "";
@@ -210,6 +223,24 @@ const waLink = (num, c) => `https://wa.me/${num}?text=` + encodeURIComponent((RE
 const pronto = (c) => !(c.fotos || []).length;
 const price = (c) => pronto(c) ? `<div class="price prox">Próximamente</div>` : DATA.mostrarPrecio && c.precio ? `<div class="price">${c.moneda === "ARS" ? "$" : "US$"} ${nf(c.precio)}</div>` : "";
 const hashOf = (c) => (REF ? REF + "-" : "") + "auto-" + String(c.id).replace(/[^a-zA-Z0-9-]/g, "-");
+
+/* compartir: copia el link de este vehículo (si entró por un referido, conserva el referido) */
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const shareLink = (c) => "https://lpmotors.com.ar/v/" + String(c.id).replace(/[^a-zA-Z0-9-]/g, "-") + (REF ? "/" + REF : "");
+let toastT = 0;
+function toast(msg, link){
+  const t = $("toast"); t.textContent = msg; clearTimeout(toastT);
+  if (link){ const i = document.createElement("input"); i.readOnly = true; i.value = link; i.setAttribute("aria-label", "Enlace del vehículo"); t.append(i); i.addEventListener("focus", () => i.select()); }
+  t.classList.add("on"); toastT = setTimeout(() => t.classList.remove("on"), link ? 15000 : 2500);
+}
+async function copyText(v){
+  try { await navigator.clipboard.writeText(v); return true; } catch (e) {}
+  const a = document.createElement("textarea"); a.value = v; a.readOnly = true; a.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.append(a); a.select(); a.setSelectionRange(0, v.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  a.remove(); return ok;
+}
+async function share(c){ const l = shareLink(c); if (await copyText(l)) toast("¡Enlace copiado!"); else toast("Mantené apretado el enlace para copiarlo:", l); }
 
 function slidesHTML(c, big){
   const f = c.fotos || [];
@@ -255,7 +286,7 @@ function renderList(){
 function renderOne(c){
   const f = c.fotos || [];
   const specs = (c.detalle && c.detalle.length ? c.detalle : (c.ficha || []).map((l) => ({k:"", v:l})));
-  $("one").innerHTML = `<button class="back" id="back">← Volver al catálogo</button>
+  $("one").innerHTML = `<div class="dtop"><button class="back" id="back">← Volver al catálogo</button><button class="share" id="share">${SHARE_ICON}Compartir</button></div>
     <div class="detail">
       <div class="dgal">${slidesHTML(c, true)}${f.length > 1 ? `<div class="thumbs">${f.map((src, i) => `<button data-th="${i}" class="${i ? "" : "on"}" aria-label="Ver foto ${i+1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}</div>
       <aside class="info">
@@ -272,6 +303,7 @@ function renderOne(c){
   const zs = $("one").querySelector("[data-zoom]");
   if (zs) zs.addEventListener("click", () => openLB(f, Math.round(zs.scrollLeft / Math.max(1, zs.clientWidth))));
   $("one").querySelectorAll("[data-th]").forEach((b) => b.addEventListener("click", () => { const s = $("one").querySelector("[data-slides]"); s.scrollTo({left: Number(b.dataset.th) * s.clientWidth, behavior: "smooth"}); }));
+  $("share").addEventListener("click", () => share(c));
   $("back").addEventListener("click", () => { location.hash = REF; route(); });
 }
 
