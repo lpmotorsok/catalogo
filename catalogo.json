@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09T11:55-03:00",
+  "actualizado": "2026-12-17T13:50-03:00",
   "whatsapp": "5491154854749",
   "mostrarPrecio": true,
   "autos": [
@@ -653,6 +653,72 @@
         {
           "k": "Equipamiento",
           "v": "Techo panorámico · MBUX · Luz ambiente"
+        }
+      ],
+      "categoria": "auto"
+    },
+    {
+      "id": "mercedes-a250-sport-2016",
+      "titulo": "Mercedes-Benz A250",
+      "version": "Sport 2.0 Turbo AT",
+      "anio": 2016,
+      "km": 176000,
+      "precio": 24000,
+      "moneda": "USD",
+      "estado": "disponible",
+      "tipo": "hatchback",
+      "mensaje": "el Mercedes-Benz A250 Sport 2016",
+      "fotos": [
+        "fotos/bdd8a7301b342ed92e58ef8894d62f80.jpg",
+        "fotos/84f18941ede00a8c3b98b5bfa17b3073.jpg",
+        "fotos/e76c1ce9d23e8eb99252c8bd6ef5daba.jpg",
+        "fotos/f44d9af8a7b12eb5b1d039eebd248d75.jpg",
+        "fotos/8444a7bd164082d5b93bed396dcbd172.jpg",
+        "fotos/ca7dc15968e91957f061dd681c60865d.jpg",
+        "fotos/a21d113ac239c758072266c3bab81575.jpg",
+        "fotos/0d362094a937459906fd13b5b342e8de.jpg",
+        "fotos/1e426c70ca8453cde47b1bdd79de34e0.jpg",
+        "fotos/dc90b42e1577c804a66d97896480f4ea.jpg"
+      ],
+      "ficha": [
+        "Motor 2.0 turbo nafta",
+        "Caja automática",
+        "Services oficiales en Mercedes-Benz",
+        "4 cubiertas nuevas"
+      ],
+      "descripcion": "Hatchback deportivo con 176.000 km, todos los services oficiales en Mercedes-Benz Colcar (Moreno), 4 cubiertas nuevas y techo panorámico.",
+      "detalle": [
+        {
+          "k": "Motor",
+          "v": "2.0 turbo nafta"
+        },
+        {
+          "k": "Caja",
+          "v": "Automática"
+        },
+        {
+          "k": "Carrocería",
+          "v": "Hatchback 5 puertas"
+        },
+        {
+          "k": "Combustible",
+          "v": "Nafta"
+        },
+        {
+          "k": "Kilómetros",
+          "v": "176.000"
+        },
+        {
+          "k": "Services",
+          "v": "Oficiales en Mercedes-Benz Colcar, Moreno"
+        },
+        {
+          "k": "Cubiertas",
+          "v": "4 nuevas"
+        },
+        {
+          "k": "Equipamiento",
+          "v": "Techo panorámico"
         }
       ],
       "categoria": "auto"
